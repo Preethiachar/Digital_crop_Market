@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Crop Selling</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            text-align: center;
+            color: white;
+            padding: 50px;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            max-width: 500px;
+        }
+        .logo {
+            max-width: 120px;
+            border-radius: 60px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        a {
+            text-decoration: none;
+            font-size: 18px;
+            padding: 12px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        .register {
+            background: #FFC107;
+            color: black;
+            font-weight: bold;
+        }
+        .login {
+            background: #007BFF;
+            color: white;
+            font-weight: bold;
+        }
+        a:hover {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Digital Crop Logo" class="logo">
+        <h1>Welcome to Digital Crop Selling</h1>
+        <p>Connect with farmers and buyers to sell and purchase fresh crops at the best price!</p>
+        <div class="button-container">
+            <a href="{{ url_for('register') }}" class="register">Register</a>
+            <a href="{{ url_for('login') }}" class="login">Login</a>
+        </div>
+    </div>
+</body>
+</html>

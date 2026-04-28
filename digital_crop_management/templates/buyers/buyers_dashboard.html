@@ -1,0 +1,93 @@
+{% extends "buyers/base.html" %}
+
+{% block title %}Buyer Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .dashboard-container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: left;
+    }
+
+    th {
+        background: #007bff;
+        color: white;
+        font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+        background: #f8f9fa;
+    }
+
+    tr:hover {
+        background: #d3e3fc;
+        transition: 0.3s;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+</style>
+
+<div class="dashboard-container">
+    <h1>Order Details</h1>
+
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>Buyer Name</th>
+                <th>Crop Name</th>
+                <th>Quantity (kg)</th>
+                <th>Price (₹)</th>
+                <th>Farmer Name</th>
+            </tr>
+
+            {% for order in orders %}
+            <tr>
+                <td>{{ order._id }}</td>
+                <td>{{ order.buyer }}</td>
+                <td>{{ order.crop.crop_name }}</td>
+                <td>{{ order.crop.quantity }}</td>
+                <td>₹{{ order.crop.price }}</td>
+                <td>{{ order.crop.farmer }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+{% endblock %}

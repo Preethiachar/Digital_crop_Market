@@ -1,0 +1,125 @@
+{% extends "farmer/base.html" %}
+
+{% block title %}Farmer Dashboard{% endblock %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Your Orders</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6;
+            text-align: center;
+            padding: 20px;
+        }
+        h2 {
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Grid Container */
+        .order-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: auto;
+            padding: 10px;
+        }
+
+        /* Order Card */
+        .order-item {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+            position: relative;
+            text-align: left;
+        }
+        .order-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Crop Image Placeholder */
+        .crop-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #eaeaea;
+        }
+
+        /* Text Content */
+        .order-details {
+            padding: 10px 0;
+        }
+
+        strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Status Badge */
+        .status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #28a745;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: white;
+            background: #007bff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 3px 10px rgba(0, 123, 255, 0.3);
+        }
+        .back-button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h2>📦 Your Orders</h2>
+
+    {% if orders %}
+        <div class="order-grid">
+            {% for order in orders %}
+                <div class="order-item">
+                    <span class="status">✔ Confirmed</span>
+                    <!-- <img src="data:image/jpeg;base64,{{ order.crop.image_base64 }}" alt="{{ order.crop.crop_name }}" class="crop-image"> -->
+                    <div class="order-details">
+                        <strong>🌾 Crop:</strong> {{ order.crop.crop_name }} <br>
+                        <strong>📦 Quantity:</strong> {{ order.crop.quantity }} kg <br>
+                        <!-- <strong>💰 Price:</strong> ₹{{ order.crop.price }}/kg <br> -->
+                        <!-- <strong>👨‍🌾 Seller:</strong> {{ order.crop.farmer }} <br> -->
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No orders have been placed yet.</p>
+    {% endif %}
+
+    <a href="farmer_dashboard" class="back-button">⬅ Back to Dashboard</a>
+</body>
+</html>
+{% endblock %}

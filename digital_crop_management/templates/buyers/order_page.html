@@ -1,0 +1,24 @@
+
+{% extends "buyers/base.html" %}
+
+{% block title %}Buyer Dashboard{% endblock %}
+
+{% block content %}
+
+<h3>Your Orders</h3>
+{% if orders %}
+    <div class="order-list">
+        <ul>
+            {% for order in orders %}
+                <li>
+                    <strong>{{ order.crop.crop_name }}</strong> ({{ order.crop.quantity }} kg) 
+                    for ₹{{ order.crop.price }}/kg from <strong>{{ order.crop.farmer }}</strong>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% else %}
+    <p>You haven't placed any orders yet.</p>
+{% endif %}
+
+{% endblock %}

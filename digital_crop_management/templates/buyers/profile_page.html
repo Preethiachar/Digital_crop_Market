@@ -1,0 +1,21 @@
+{% extends "buyers/base.html" %}
+
+{% block title %}Buyer Profile{% endblock %}
+
+{% block content %}
+
+<h1>Buyer Profile</h1>
+
+<div class="profile-container">
+    <div class="profile-card">
+        <h2>👤 Personal Information</h2>
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Account Type:</strong> {{ user.user_type }}</p>
+        
+        <!-- <a href="{{ url_for('edit_profile') }}" class="edit-btn">Edit Profile</a> -->
+    </div>
+</div>
+
+{% endblock %}

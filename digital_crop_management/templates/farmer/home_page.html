@@ -1,0 +1,239 @@
+{% extends "farmer/base.html" %}
+
+{% block title %}Farmer Dashboard{% endblock %}
+
+{% block content %}
+<h2>Welcome, {{ session['user']['name'] }}</h2>
+
+<!-- Button to open modal -->
+<button class="open-modal-btn" onclick="openModal()">+ Add Crop</button>
+
+<!-- Modal Form -->
+<div id="cropModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3>Add Crop</h3>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="input-group">
+                <label>Crop Name:</label>
+                <input type="text" name="crop_name" placeholder="Enter Crop Name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Category:</label>
+                <select name="category" required>
+                    <option value="" disabled selected>Select Category</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Flowers">Flowers</option>
+                    <option value="Grains">Grains</option>
+                    <option value="Pulses">Pulses</option>
+                    <option value="Herbs">Herbs</option>
+                    <option value="Spices">Spices</option>
+                    <option value="Nuts">Nuts</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Quantity (kg):</label>
+                <input type="number" name="quantity" placeholder="Enter Quantity" required>
+            </div>
+
+            <div class="input-group">
+                <label>Price per kg (₹):</label>
+                <input type="number" name="price" placeholder="Enter Price" required>
+            </div>
+
+            <div class="input-group">
+                <label>Description:</label>
+                <textarea name="description" placeholder="Enter a short description" required></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Upload Image:</label>
+                <input type="file" name="image" accept="image/*" required>
+            </div>
+
+            <button type="submit" class="save-btn">Save</button>
+        </form>
+    </div>
+</div>
+
+<h3>Listed Crops</h3>
+<div class="crop-list">
+    {% for crop in crops %}
+        <div class="crop-item">
+            <img src="data:image/jpeg;base64,{{ crop.image }}" alt="{{ crop.crop_name }}" class="crop-image">
+            <div class="crop-details">
+                <p><strong>{{ crop.crop_name }}</strong> ({{ crop.category }})</p>
+                <p>{{ crop.quantity }}kg - ₹{{ crop.price }}/kg</p>
+                <p>{{ crop.description }}</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- CSS Styling -->
+<style>
+    /* General Styling */
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h2 {
+        color: #333;
+    }
+
+    /* Button to open modal */
+    .open-modal-btn {
+        background-color: #28a745;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+    .open-modal-btn:hover {
+        background-color: #218838;
+    }
+
+    /* Modal Styling */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        width: 400px;
+        text-align: left;
+        position: relative;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .close {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .input-group {
+        margin-bottom: 15px;
+    }
+
+    .input-group label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .input-group input,
+    .input-group textarea,
+    .input-group select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .save-btn {
+        width: 100%;
+        background-color: #007bff;
+        color: white;
+        padding: 10px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+
+    .save-btn:hover {
+        background-color: #0056b3;
+    }
+
+    /* Crop List as Album Grid */
+    .crop-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    /* Crop Card Styling */
+    .crop-item {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s;
+    }
+
+    .crop-item:hover {
+        transform: scale(1.05);
+    }
+
+    /* Crop Image Styling */
+    .crop-image {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    /* Crop Details */
+    .crop-details {
+        margin-top: 10px;
+    }
+
+    .crop-details p {
+        margin: 5px 0;
+        font-size: 14px;
+    }
+
+    /* Modal Animation */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<!-- JavaScript for Modal -->
+<script>
+    function openModal() {
+        document.getElementById("cropModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("cropModal").style.display = "none";
+    }
+</script>
+
+{% endblock %}
